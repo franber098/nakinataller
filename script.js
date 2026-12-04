@@ -124,6 +124,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 
                 item.appendChild(infoDiv);
             }
+
+            // En pantallas táctiles no hay hover: un toque abre/cierra la descripción
+            item.addEventListener('click', () => {
+                const wasOpen = item.classList.contains('is-open');
+                galleryItemsRefugio.forEach(i => i.classList.remove('is-open'));
+                if (!wasOpen) item.classList.add('is-open');
+            });
         });
     }
 });
